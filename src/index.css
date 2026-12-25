@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-canvas: #faf9f7;
+  --color-surface: #ffffff;
+  --color-ink: #22201e;
+  --color-muted: #6b655f;
+  --color-border-hair: #e6e2dc;
+  --color-rose-brand: #8e4f54;
+  --color-rose-hover: #763f44;
+  --color-rose-soft: #f5eded;
+  --color-sage-brand: #4f6758;
+  --color-sage-soft: #eef3ef;
+  --color-wa: #1f6b45;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Smooth print styling for Reseller PDF Brochure export */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #1c1917 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-area {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

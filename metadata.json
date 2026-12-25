@@ -1,0 +1,6 @@
+{
+  "name": "Noura Modest – Butik Hijab & Busana Muslimah",
+  "description": "Toko online modern untuk hijab premium, pashmina silk, bergo instan, gamis, dan tunik elegan dengan promo bundling, voucher diskon, katalog reseller PDF, Link Bio, dan checkout WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
