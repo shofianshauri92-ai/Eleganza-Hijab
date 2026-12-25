@@ -1,4 +1,5 @@
 import { useStore } from '../context/StoreContext';
+import { withBasePath } from '../utils/assetUrl';
 import { buildWhatsAppUrl } from '../utils/commerce';
 import { PWAInstallButton } from './PWAInstallButton';
 
@@ -29,13 +30,13 @@ export function Footer() {
           </h3>
           <ul className="space-y-2.5 text-sm text-[#CFC9C1]">
             <li>
-              <a href="/katalog" onClick={handleLink('/katalog')} className="hover:text-white transition-colors">
+              <a href={withBasePath('/katalog')} onClick={handleLink('/katalog')} className="hover:text-white transition-colors">
                 Semua Koleksi
               </a>
             </li>
             <li>
               <a
-                href="/katalog?kategori=Hijab%20Segi%20Empat"
+                href={withBasePath('/katalog?kategori=Hijab%20Segi%20Empat')}
                 onClick={handleLink('/katalog?kategori=Hijab%20Segi%20Empat')}
                 className="hover:text-white transition-colors"
               >
@@ -44,7 +45,7 @@ export function Footer() {
             </li>
             <li>
               <a
-                href="/katalog?kategori=Pashmina"
+                href={withBasePath('/katalog?kategori=Pashmina')}
                 onClick={handleLink('/katalog?kategori=Pashmina')}
                 className="hover:text-white transition-colors"
               >
@@ -53,7 +54,7 @@ export function Footer() {
             </li>
             <li>
               <a
-                href="/katalog?kategori=Gamis"
+                href={withBasePath('/katalog?kategori=Gamis')}
                 onClick={handleLink('/katalog?kategori=Gamis')}
                 className="hover:text-white transition-colors"
               >
@@ -62,7 +63,7 @@ export function Footer() {
             </li>
             <li>
               <a
-                href="/katalog?kategori=Paket%20Bundling"
+                href={withBasePath('/katalog?kategori=Paket%20Bundling')}
                 onClick={handleLink('/katalog?kategori=Paket%20Bundling')}
                 className="hover:text-white transition-colors"
               >
@@ -78,12 +79,12 @@ export function Footer() {
           </h3>
           <ul className="space-y-2.5 text-sm text-[#CFC9C1]">
             <li>
-              <a href="/brosur" onClick={handleLink('/brosur')} className="hover:text-white transition-colors">
+              <a href={withBasePath('/brosur')} onClick={handleLink('/brosur')} className="hover:text-white transition-colors">
                 Brosur Promo PDF
               </a>
             </li>
             <li>
-              <a href="/bio" onClick={handleLink('/bio')} className="hover:text-white transition-colors">
+              <a href={withBasePath('/bio')} onClick={handleLink('/bio')} className="hover:text-white transition-colors">
                 Link Bio Instagram &amp; TikTok
               </a>
             </li>
@@ -101,7 +102,7 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <a href="/admin" onClick={handleLink('/admin')} className="hover:text-white transition-colors">
+              <a href={withBasePath('/admin')} onClick={handleLink('/admin')} className="hover:text-white transition-colors">
                 Dashboard Pemilik Toko
               </a>
             </li>

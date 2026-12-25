@@ -15,6 +15,7 @@ import { ShareModal } from '../components/ShareModal';
 import { SizeChartModal } from '../components/SizeChartModal';
 import { useStore } from '../context/StoreContext';
 import type { ProductSize } from '../types/store';
+import { withBasePath } from '../utils/assetUrl';
 import {
   buildWhatsAppUrl,
   formatDirectBuyWhatsAppMessage,
@@ -93,7 +94,7 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
 
   const currentUrl =
     typeof window !== 'undefined'
-      ? `${window.location.origin}/produk/${product.slug}`
+      ? `${window.location.origin}${withBasePath(`/produk/${product.slug}`)}`
       : `https://eleganzahijab.id/produk/${product.slug}`;
 
   const directWaMessage = formatDirectBuyWhatsAppMessage({

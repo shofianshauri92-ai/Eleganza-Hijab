@@ -20,6 +20,7 @@ import type {
   StoreSettings,
   Voucher,
 } from '../types/store';
+import { stripBasePath, withBasePath } from '../utils/assetUrl';
 import {
   calculateCartTotals,
   evaluateVoucher,
@@ -123,7 +124,7 @@ const StoreContext = createContext<StoreContextValue | null>(null);
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [currentPath, setCurrentPath] = useState<string>(() =>
-    typeof window !== 'undefined' ? window.location.pathname : '/'
+    typeof window !== 'undefined' ? stripBasePath(window.location.pathname) : '/'
   );
   const [currentSearch, setCurrentSearch] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.search : ''
@@ -179,7 +180,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   // History navigation listener
   useEffect(() => {
     const onPopState = () => {
-      setCurrentPath(window.location.pathname);
+      setCurrentPath(stripBasePath(window.location.pathname));
       setCurrentSearch(window.location.search);
     };
     window.addEventListener('popstate', onPopState);
@@ -188,10 +189,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const navigate = useCallback((to: string) => {
     const [pathname, searchPart] = to.split('?');
-    const normalizedPath = pathname || '/';
+    const normalizedPath = pathname
+      ? pathname.startsWith('/')
+        ? pathname
+        : `/${pathname}`
+      : '/';
     const normalizedSearch = searchPart ? `?${searchPart}` : '';
+    const historyUrl = withBasePath(`${normalizedPath}${normalizedSearch}`);
     if (typeof window !== 'undefined') {
-      window.history.pushState({}, '', `${normalizedPath}${normalizedSearch}`);
+      window.history.pushState({}, '', historyUrl);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     setCurrentPath(normalizedPath);

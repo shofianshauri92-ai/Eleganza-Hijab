@@ -11,6 +11,7 @@ import {
   getDiscountPercent,
   getEffectivePrice,
 } from './commerce';
+import { stripBasePath, withBasePath } from './assetUrl';
 import { INITIAL_ORDERS, INITIAL_PRODUCTS, INITIAL_VOUCHERS } from '../data/seed';
 import type { CartItem } from '../types/store';
 
@@ -132,4 +133,21 @@ test('formatOrderWhatsAppMessage includes order id, items, voucher, and total', 
   assert.match(msg, /SELAMATDATANG/);
   assert.match(msg, /Siti Rahmawati/);
   assert.match(msg, /Rp 178\.800/);
+});
+
+test('stripBasePath and withBasePath handle root and GitHub Pages subpaths', () => {
+  assert.equal(stripBasePath('/katalog', '/'), '/katalog');
+  assert.equal(stripBasePath('/eleganza-hijab', '/eleganza-hijab/'), '/');
+  assert.equal(stripBasePath('/eleganza-hijab/', '/eleganza-hijab/'), '/');
+  assert.equal(stripBasePath('/eleganza-hijab/katalog', '/eleganza-hijab/'), '/katalog');
+  assert.equal(stripBasePath('/eleganza-hijab/produk/voal-alora', '/eleganza-hijab/'), '/produk/voal-alora');
+
+  assert.equal(withBasePath('/', '/'), '/');
+  assert.equal(withBasePath('/katalog?kategori=Gamis', '/'), '/katalog?kategori=Gamis');
+  assert.equal(withBasePath('/', '/eleganza-hijab/'), '/eleganza-hijab/');
+  assert.equal(withBasePath('/katalog', '/eleganza-hijab/'), '/eleganza-hijab/katalog');
+  assert.equal(
+    withBasePath('/katalog?kategori=Gamis', '/eleganza-hijab/'),
+    '/eleganza-hijab/katalog?kategori=Gamis'
+  );
 });

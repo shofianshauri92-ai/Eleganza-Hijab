@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, ShoppingBag, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { withBasePath } from '../utils/assetUrl';
 import { PWAInstallButton } from './PWAInstallButton';
 
 const NAV_ITEMS = [
@@ -56,7 +57,7 @@ export function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Brand wordmark (single element) */}
           <a
-            href="/"
+            href={withBasePath('/')}
             onClick={(e) => {
               e.preventDefault();
               handleNav('/');
@@ -79,7 +80,7 @@ export function Navbar() {
               return (
                 <a
                   key={item.href}
-                  href={item.href}
+                  href={withBasePath(item.href)}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNav(item.href);
@@ -134,7 +135,7 @@ export function Navbar() {
               return (
                 <a
                   key={item.href}
-                  href={item.href}
+                  href={withBasePath(item.href)}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNav(item.href);

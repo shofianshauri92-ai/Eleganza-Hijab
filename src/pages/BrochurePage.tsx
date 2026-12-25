@@ -105,7 +105,7 @@ export function BrochurePage() {
             {copiedBroadcast ? 'Disalin' : 'Salin Teks Broadcast'}
           </button>
           <a
-            href={buildWhatsAppUrl('', broadcastText).replace('https://wa.me/?', 'https://wa.me/?')}
+            href={buildWhatsAppUrl('', broadcastText)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#1F6B45] hover:bg-[#175536] text-white text-sm font-medium rounded-md"
