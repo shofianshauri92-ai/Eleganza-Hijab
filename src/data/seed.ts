@@ -10,13 +10,15 @@ import type {
   Voucher,
 } from '../types/store';
 
+import { assetUrl } from '../utils/assetUrl';
+
 export const ASSETS = {
-  heroEditorial: '/src/assets/images/hero_banner_editorial_1798204365755.jpg',
-  voalHijab: '/src/assets/images/product_voal_hijab_1798204367092.jpg',
-  pashminaSilk: '/src/assets/images/product_pashmina_silk_1798204367874.jpg',
-  gamisLinen: '/src/assets/images/product_gamis_linen_1798204368955.jpg',
-  tunikSage: '/src/assets/images/product_tunik_sage_1798204369130.jpg',
-  bergoInstan: '/src/assets/images/product_bergo_instan_1798204366979.jpg',
+  heroEditorial: assetUrl('/src/assets/images/hero_banner_editorial_1798204365755.jpg'),
+  voalHijab: assetUrl('/src/assets/images/product_voal_hijab_1798204367092.jpg'),
+  pashminaSilk: assetUrl('/src/assets/images/product_pashmina_silk_1798204367874.jpg'),
+  gamisLinen: assetUrl('/src/assets/images/product_gamis_linen_1798204368955.jpg'),
+  tunikSage: assetUrl('/src/assets/images/product_tunik_sage_1798204369130.jpg'),
+  bergoInstan: assetUrl('/src/assets/images/product_bergo_instan_1798204366979.jpg'),
 };
 
 export const STORE_CATEGORIES: ProductCategory[] = [
